@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#400409">
+    <meta name="description" content="Entrada al sitio web de la I.E. Marcial Acharán y Smith.">
+    <title>Bienvenidos | I.E. Marcial Acharán y Smith</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Manrope:wght@600;700;800&display=swap');
+
+        :root {
+            --wine: #8c0f1a;
+            --wine-dark: #400409;
+            --gold: #d4af37;
+            --paper: #fbf5f6;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            place-items: center;
+            background:
+                radial-gradient(circle at 15% 15%, rgb(212 175 55 / 18%), transparent 28%),
+                radial-gradient(circle at 85% 85%, rgb(140 15 26 / 35%), transparent 32%),
+                var(--wine-dark);
+            color: var(--white);
+            font-family: 'DM Sans', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before,
+        body::after {
+            position: fixed;
+            width: 42vw;
+            height: 42vw;
+            border: 1px solid rgb(212 175 55 / 22%);
+            border-radius: 50%;
+            content: '';
+            pointer-events: none;
+        }
+
+        body::before {
+            top: -24vw;
+            right: -14vw;
+        }
+
+        body::after {
+            bottom: -29vw;
+            left: -18vw;
+        }
+
+        .loader {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            width: min(560px, calc(100% - 40px));
+            justify-items: center;
+            padding: clamp(28px, 7vw, 64px) 24px;
+            text-align: center;
+            animation: entrance .8s ease both;
+        }
+
+        .emblem {
+            width: 106px;
+            height: 118px;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 24px rgb(0 0 0 / 32%));
+            animation: emblem-float 2.4s ease-in-out infinite;
+        }
+
+        .eyebrow {
+            margin: 26px 0 9px;
+            color: var(--gold);
+            font-family: 'Kalam', cursive;
+            font-size: clamp(19px, 4vw, 25px);
+        }
+
+        h1 {
+            max-width: 500px;
+            margin: 0;
+            font-family: 'Manrope', Arial, sans-serif;
+            font-size: clamp(27px, 6vw, 46px);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+
+        .motto {
+            margin: 17px 0 30px;
+            color: rgb(255 255 255 / 76%);
+            font-size: 14px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .progress {
+            width: min(280px, 80%);
+            height: 4px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgb(255 255 255 / 20%);
+        }
+
+        .progress span {
+            display: block;
+            width: 45%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--gold);
+            box-shadow: 0 0 16px rgb(212 175 55 / 80%);
+            animation: loading 1.8s ease-in-out infinite;
+        }
+
+        .loading-text {
+            margin: 13px 0 26px;
+            color: rgb(255 255 255 / 62%);
+            font-size: 12px;
+        }
+
+        .enter-link {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            gap: 10px;
+            padding: 0 22px;
+            border: 1px solid rgb(212 175 55 / 70%);
+            border-radius: 999px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color .2s ease, color .2s ease, transform .2s ease;
+        }
+
+        .enter-link:hover,
+        .enter-link:focus-visible {
+            background: var(--gold);
+            color: var(--wine-dark);
+            transform: translateY(-2px);
+        }
+
+        .enter-link:focus-visible {
+            outline: 3px solid var(--white);
+            outline-offset: 4px;
+        }
+
+        .enter-link span {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        @keyframes entrance {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes emblem-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-120%); }
+            55%, 100% { transform: translateX(320%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="loader" aria-labelledby="welcome-title">
+        <img class="emblem" src="media/images/insignea.png" alt="Insignia de la I.E. Marcial Acharán y Smith">
+        <p class="eyebrow">Bienvenidos a la</p>
+        <h1 id="welcome-title">I.E. Marcial Acharán y Smith</h1>
+        <p class="motto">Disciplina · Conocimiento · Futuro</p>
+        <div class="progress" role="progressbar" aria-label="Cargando el sitio" aria-valuemin="0" aria-valuemax="100">
+            <span></span>
+        </div>
+        <p class="loading-text" aria-live="polite">Preparando tu visita...</p>
+        <a class="enter-link" href="html/inicio.html">Entrar al sitio <span aria-hidden="true">→</span></a>
+    </main>
+
+    <noscript>
+        <p>JavaScript está desactivado. Usa el botón «Entrar al sitio» para continuar.</p>
+    </noscript>
+
+    <script>
+        window.setTimeout(() => {
+            window.location.href = 'html/inicio.html';
+        }, 2400);
+    </script>
+</body>
+
+</html>
